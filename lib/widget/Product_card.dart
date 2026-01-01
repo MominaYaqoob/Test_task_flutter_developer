@@ -1,13 +1,14 @@
 import 'dart:ffi';
 
 import 'package:flutter/material.dart';
+import '../Model/Products.dart';
 import '../Model/product.dart';
 import '../settings/color_settings.dart';
 
 class ProductCard extends StatelessWidget {
-  final Productss products;
+  final Products P;
 
-  const ProductCard({Key? key, required this.products}) : super(key: key);
+  const ProductCard({Key? key,required this.P}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +37,7 @@ class ProductCard extends StatelessWidget {
           child: Row(
             children: [
               Text(
-                '\$${products.brand}',
+                '${P.id}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
@@ -46,7 +47,7 @@ class ProductCard extends StatelessWidget {
               ),
               Spacer(),
               Text(
-                '${products.price}',
+                '${P.price}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12,
@@ -82,7 +83,7 @@ class ProductCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18.0),
           child: Text(
-            '${products.category}',
+            '${P.category}',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -94,7 +95,7 @@ class ProductCard extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 18.0),
           child: Text(
-            products.title ?? '',
+            P.title ?? '',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,

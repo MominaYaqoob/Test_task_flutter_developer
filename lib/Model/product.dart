@@ -1,16 +1,16 @@
-class Products {
-  List<Products>? products;
+class Productsss {
+  List<Productsss>? products;
   int? total;
   int? skip;
   int? limit;
 
-  Products({this.products, this.total, this.skip, this.limit});
+  Productsss({this.products, this.total, this.skip, this.limit});
 
-  Products.fromJson(Map<String, dynamic> json) {
+  Productsss.fromJson(Map<String, dynamic> json) {
     if (json['products'] != null) {
-      products = <Products>[];
+      products = <Productsss>[];
       json['products'].forEach((v) {
-        products!.add(new Products.fromJson(v));
+        products!.add(new Productsss.fromJson(v));
       });
     }
     total = json['total'];

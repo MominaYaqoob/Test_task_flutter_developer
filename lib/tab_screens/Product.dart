@@ -4,6 +4,8 @@ import 'package:http/http.dart' as http;
 import 'package:test_task_flutter_developer/Model/product.dart';
 import 'package:test_task_flutter_developer/widget/Product_card.dart';
 
+import '../Model/Products.dart';
+
 class Product extends StatefulWidget {
   const Product({super.key});
 
@@ -60,7 +62,7 @@ class _ProductState extends State<Product> {
           return ListView.builder(
             itemCount: Products.length,
             itemBuilder: (context, index) {
-              return ProductCard(products: Products[index]);
+              return ProductCard( P: Products[index],);
             },
           );
         },
