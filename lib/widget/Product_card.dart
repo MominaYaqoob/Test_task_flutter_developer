@@ -1,111 +1,74 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
-import '../Model/Products.dart';
 import '../Model/product.dart';
-import '../settings/color_settings.dart';
+import 'ProductDetail.dart';
+
 
 class ProductCard extends StatelessWidget {
-  final Products P;
+  final Productss P;
 
-  const ProductCard({Key? key,required this.P}) : super(key: key);
+  const ProductCard({super.key, required this.P});
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisAlignment: MainAxisAlignment.start,
-      children: [
-        Card(
-          elevation: 5,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          child: Stack(
-            children: [
-              Center(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (_) => ProductDetail( P: Productss()),
+         ),
+       );
+      },
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Card(
+              elevation: 5,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
                 child: Image.network(
-                  'https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp',
+                  P.thumbnail ?? '',
+                  height: 180,
+                  width: double.infinity,
                   fit: BoxFit.cover,
                 ),
               ),
-
-
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18.0),
-          child: Row(
-            children: [
-              Text(
-                '${P.id}',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Spacer(),
-              Text(
-                '${P.price}',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18.0),
-          child: Row(
-            children: [
-              Text(
-                '4.9',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Icon(Icons.star,color: Colors.yellow,),
-              Icon(Icons.star,color: Colors.yellow,),
-              Icon(Icons.star,color: Colors.yellow,),
-              Icon(Icons.star,color: Colors.yellow,),
-              Icon(Icons.star,color: Colors.yellow,),
-              Icon(Icons.star,color: Colors.yellow,)
-            ],
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18.0),
-          child: Text(
-            '${P.category}',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.black,
-              fontWeight: FontWeight.bold,
             ),
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 18.0),
-          child: Text(
-            P.title ?? '',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 12,
-              color: AppColors.black,
-              fontWeight: FontWeight.bold,
+
+            const SizedBox(height: 8),
+
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    P.title ?? '',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Text('\$${P.price}'),
+              ],
             ),
-          ),
+
+            Row(
+              children: [
+                Text(P.rating?.toString() ?? '0'),
+                const Icon(Icons.star, color: Colors.amber, size: 16),
+              ],
+            ),
+
+            Text(P.category ?? ''),
+          ],
         ),
-      ],
+      ),
     );
   }
 }
+
 
